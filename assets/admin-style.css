@@ -1,0 +1,257 @@
+/**
+ * Admin Styles
+ * Save this as: assets/admin-style.css
+ */
+
+.msbb-admin-wrap {
+    max-width: 1200px;
+    margin: 20px 0;
+}
+
+.msbb-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.msbb-section h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 20px;
+}
+
+/* Steps Configuration */
+#steps-container {
+    margin-bottom: 20px;
+}
+
+.step-row {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.step-row:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.step-header .dashicons {
+    cursor: move;
+    color: #666;
+}
+
+.step-header strong {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+}
+
+.delete-step,
+.delete-discount {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.delete-step:hover,
+.delete-discount:hover {
+    text-decoration: underline;
+}
+
+.step-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.step-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.step-field label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #555;
+}
+
+.step-field input[type="text"],
+.step-field input[type="number"] {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.step-field input[type="checkbox"] {
+    margin-right: 8px;
+    width: 18px;
+    height: 18px;
+}
+
+.step-field label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    font-weight: normal;
+}
+
+/* Discount Structure */
+#discounts-container {
+    margin-bottom: 20px;
+}
+
+.discount-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.discount-row label {
+    font-size: 14px;
+    color: #555;
+}
+
+.discount-row input[type="number"] {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 80px;
+    font-size: 14px;
+}
+
+.discount-row .delete-discount {
+    margin-left: auto;
+}
+
+/* Buttons */
+#add-step,
+#add-discount {
+    margin-top: 10px;
+}
+
+.button {
+    font-size: 14px;
+    padding: 8px 16px;
+}
+
+.button-primary {
+    font-size: 15px;
+    padding: 10px 20px;
+}
+
+/* Shortcode Display */
+.msbb-section code {
+    display: inline-block;
+    background: #f0f0f1;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    color: #d14b4b;
+    border: 1px solid #ddd;
+}
+
+/* Form Table */
+.form-table th {
+    width: 200px;
+    padding: 20px 10px 20px 0;
+}
+
+.form-table td {
+    padding: 15px 10px;
+}
+
+.form-table .regular-text {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Save Button */
+.submit {
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .step-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .discount-row {
+        flex-wrap: wrap;
+    }
+    
+    .discount-row input[type="number"] {
+        flex: 1;
+        min-width: 60px;
+    }
+}
+
+/* Success/Error Messages */
+.msbb-message {
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.msbb-message.success {
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.msbb-message.error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+/* Loading State */
+.msbb-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.msbb-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2271b1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
